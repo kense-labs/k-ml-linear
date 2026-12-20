@@ -2,7 +2,7 @@ namespace ml_linear;
 
 import std;
 import math;
-import .internal.core;
+import .internal.ml_linear_core;
 
 struct LinearPred {
     ok:        bool = false,
@@ -26,7 +26,7 @@ fn predict_linear(w: const f64[:], x: const f64[:], bias: f64) -> LinearPred {
         return LinearPred { ok: false, rc: 2, .. };
     }
     var fin = true;
-    let d = core::dot_finite(w, x, n, fin);
+    let d = ml_linear_core::dot_finite(w, x, n, fin);
     if !fin {
         return LinearPred { ok: false, rc: 2, .. };
     }
