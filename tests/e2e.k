@@ -12,5 +12,13 @@ fn main() {
     let bad = ml_linear::predict_linear(w[..], x_bad[..], 0.0);
     assert(!bad.ok && bad.rc == 1);
     assert(ml_linear::linear_diagnostic(bad.rc) == "feature dimension mismatch");
+
+    let b2a = ml_linear::predict_linear(w[..], x[..], exp(1000.0));
+    assert(!b2a.ok && b2a.rc == 2);
+    let inf_x = [exp(1000.0), 1.0];
+    let b2b = ml_linear::predict_linear(w[..], inf_x[..], 0.0);
+    assert(!b2b.ok && b2b.rc == 2);
+    assert(ml_linear::linear_diagnostic(0) == "ok");
+    assert(ml_linear::linear_diagnostic(2) == "non-finite weight or feature");
     print("E2E OK");
 }
