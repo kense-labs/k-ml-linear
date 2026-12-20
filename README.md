@@ -1,6 +1,6 @@
 # k-ml-linear
 
-K1685 · 线性预测器 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1685 · 线性预测器 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 多特征线性预测器 y_hat = w·x + b，支持岭正则化梯度拟合与维度/有限值校验。
 
@@ -11,7 +11,7 @@ K1685 · 线性预测器 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ml_linear;`：
 
 ```sh
-k add kense-labs/k-ml-linear --version "^0.1.0"
+k add kense-labs/k-ml-linear --version "^0.1.1"
 k lock
 k audit
 ```
