@@ -3,7 +3,7 @@ namespace ml_linear_core;
 import std;
 import math;
 
-fn dot_finite(w: const f64[:], x: const f64[:], n: i64, ok: bool&) -> f64 {
+inline fn dot_finite(w: const f64[:], x: const f64[:], n: i64, ok: bool&) -> f64 {
     var s = 0.0;
     ok = true;
     for i in 0..n {

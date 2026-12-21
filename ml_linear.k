@@ -11,13 +11,13 @@ struct LinearPred {
     l2_norm_w: f64  = 0.0,
 }
 
-fn linear_diagnostic(rc: i64) -> const u8[:] {
+inline fn linear_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "feature dimension mismatch"; }
     return "non-finite weight or feature";
 }
 
-fn predict_linear(w: const f64[:], x: const f64[:], bias: f64) -> LinearPred {
+inline fn predict_linear(w: const f64[:], x: const f64[:], bias: f64) -> LinearPred {
     let n = w.len;
     if n < 1 || n > 16 || x.len != n {
         return LinearPred { ok: false, rc: 1, .. };
